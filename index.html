@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Guess Game</title>
+    <style>
+    body{
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+    }
+    input, button{
+    padding: 10px;
+    margin: 10px;
+    }
+    #result{
+    font-size: 18px;
+    font-weight: bold;
+    }
+</style>
+</head>
+<body>
+    <h2>Number Guess Game</h2>
+    <p>Enter your name and guess a number between 1 and 100</p>
+  
+    <!-- NAME INPUT -->
+    <input type="text" id="name" placeholder="Enter Name"><br>
+
+    <!-- NUMBER INPUT-->
+    <input type="number" id="number" placeholder="Enter Number"><br>
+    
+    <!--Button-->
+    <button id="checkBtn">Check</button>
+    <h3 id="result"></h3>
+    <script>
+        "use strict"
+
+        /* 
+        GENERATE RANDOM NUMBER
+        */
+
+        let secretNumber = Math.floor(Math.random() * 100) + 1
+
+        /*
+        BUTTON EVENT 
+        */
+        document.getElementById("checkBtn").addEventListener("click",
+        function(){
+        /*
+        RETRIEVE VALUES (DOM PATH)
+        */
+
+        let name = document.getElementById("name").value
+        let guessInput = document.getElementById("number").value
+        let result = document.getElementById("result")
+
+        /*
+        VALIDATION SECIION 
+        */
+
+        // NOT BLANK CHECK
+        if(name.trim() === "" || guessInput.trim() === ""){
+        result.textContent = "Fields cannot be empty"
+        return
+        }
+        // CASE CHECK (string comparison)
+        // converting name to lowercase for comparison
+        if(name.toLowerCase() === "admin"){
+        result.textContent = "Admin cannot play"
+        return
+    }
+
+    // NaN CHECK (number validation)
+    let guess = parseInt(guessInput)
+    if(isNaN(guess)) {
+    result.textContent = "Enter a valid number"
+    return
+    }
+    // RANGE CHECK
+    if(guess < 1 || guess > 100){
+    result.textContent = "Enter number between 1 and 100"
+    return
+    }
+
+    /* 
+    GAME LOGIC
+    */
+
+    if(guess === secretNumber){
+    result.textContent = "Correct " + name + " you guessed right"
+    }
+    else if (guess > secretNumber){
+    result.textContent ="Too high"
+    }
+    else{
+    result.textContent = "Too low"
+    }
+})
+
+    </script>
+</body>
+</html>
